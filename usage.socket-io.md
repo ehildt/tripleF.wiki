@@ -7,15 +7,16 @@ Socket.IO is used for real-time streaming of analysis results. The event name is
 | Environment Variable | Default | Description |
 |----------------------|---------|-------------|
 | `SOCKET_IO_EVENT` | `vision` | Socket.IO event name |
-| `SOCKET_IO_PORT` | `4005` | Socket.IO server port |
 | `SOCKET_IO_TRANSPORTS` | `websocket,polling,webtransport` | Allowed transport protocols |
+
+**Note:** Socket.IO runs on the same port as the main HTTP server (default: 3000).
 
 ## Connection
 
 ```javascript
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:4005", {
+const socket = io("http://localhost:3000", {
   transports: ["websocket", "polling"],
 });
 ```
@@ -51,7 +52,7 @@ Each chunk is emitted as it arrives:
       "name": "image.jpg",
       "type": "image/jpeg",
       "hash": "abc123...",
-      "batchId": "batch-001"
+      "requestId": "batch-001"
     }
   ],
   "task": "describe",
@@ -74,7 +75,7 @@ Single response with complete content:
       "name": "image.jpg",
       "type": "image/jpeg",
       "hash": "abc123...",
-      "batchId": "batch-001"
+      "requestId": "batch-001"
     }
   ],
   "task": "describe",
@@ -89,7 +90,7 @@ Single response with complete content:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `meta` | array | Array of image metadata (name, type, hash, batchId) |
+| `meta` | array | Array of image metadata (name, type, hash, requestId) |
 | `task` | string | Task type: `describe`, `compare`, or `ocr` |
 | `message` | object | Response from the model |
 | `message.role` | string | Always `assistant` |

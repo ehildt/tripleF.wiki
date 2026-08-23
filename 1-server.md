@@ -4,7 +4,7 @@ The 3F server is a **NestJS 11 application on Fastify 5** with URI versioning (`
 
 - **Entry:** `server/src/main.ts` → `server/src/main.module.ts`
 - **Dev port:** `3000` · **API base:** `/api/v1` · **Docs:** `/api-docs` (OpenAPI JSON at `/api-docs-json`)
-- **Config:** Joi-validated environment via `@ehildt/nestjs-config-factory`, typed `*ConfigService` classes per subsystem
+- **Config:** Joi-validated environment via `@triplef/config-factory`, typed `*ConfigService` classes per subsystem
 
 ## Boot sequence
 
@@ -29,7 +29,8 @@ The 3F server is a **NestJS 11 application on Fastify 5** with URI versioning (`
 | `persistence`            | Prisma client module (generated client under `src/generated/`).                                                                                                                                                    |
 | `minio`                  | S3 storage for user image payloads, bucket lifecycle, job reinstatement on startup (re-queues interrupted jobs after a crash/restart).                                                                             |
 | `sharp`                  | Image preprocessing (variant generation with sharp). Dashboard overrides pushed via config endpoint.                                                                                                               |
-| `provider-overrides`     | Runtime overrides of provider behaviour (sysctl-managed; Serper etc.).                                                                                                                                             |
+| `provider-overrides`     | Runtime overrides of provider behaviour (sysctl-managed; Serper, Bright Data, EODHD, YouTube, layouts).                                                                                                              |
+| `stock-data`             | Provider-agnostic end-of-day market history: Postgres cache + coverage ledger, gap backfill from the configured provider (EODHD), locally computed technical indicators, REST endpoints. See **1.1** / **1.5**.      |
 | `playwright-mcp`        | Headless-chromium MCP sidecar client: connects to the `playwright-mcp` compose service and merges `browser_*` automation tools into the harness tool set (deny-list enforced). See **1.2**.                          |
 | `secrets`                | AES-256-GCM cipher for provider API keys at rest (`TRIPLEF_SECRETS_KEY`). See **1.5**.                                                                                                                             |
 | `pino-logger`            | Central structured logging (pretty in dev, JSON in prod).                                                                                                                                                          |
@@ -73,4 +74,4 @@ Every subsystem reads through a typed `ConfigService` (Joi schemas at startup �
 
 ## Cross-cutting packages
 
-The server builds on several `@ehildt/*` packages maintained alongside this project: `@ehildt/nestjs-bullmq` (queue module), `@ehildt/nestjs-bullmq-logger`, `@ehildt/nestjs-config-factory`, `@ehildt/nestjs-ollama`, `@ehildt/nestjs-socket.io`, and `@ehildt/ckir-helpers` (bootstrap utilities like `getBodyLimit`).
+The server builds on several `@ehildt/*` packages maintained alongside this project: `@ehildt/nestjs-bullmq` (queue module), `@ehildt/nestjs-bullmq-logger`, `@triplef/config-factory`, `@ehildt/nestjs-ollama`, `@ehildt/nestjs-socket.io`, and `@triplef/helpers` (bootstrap utilities like `getBodyLimit`).
